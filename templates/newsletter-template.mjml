@@ -1,0 +1,122 @@
+<mjml>
+  <mj-head>
+    <mj-title>{{subject}}</mj-title>
+    <mj-preview>{{preheader}}</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'Helvetica Neue', Arial, sans-serif" />
+      <mj-text font-size="16px" color="#333333" line-height="1.6" />
+      <mj-section background-color="#ffffff" padding="20px" />
+    </mj-attributes>
+    <mj-style inline="inline">
+      .link-clean { color: #2563eb; text-decoration: none; }
+      .link-clean:hover { text-decoration: underline; }
+      .bullet-item { margin-bottom: 12px; }
+      .tldr-box { 
+        background-color: #f8fafc; 
+        border-left: 4px solid #3b82f6; 
+        padding: 16px; 
+        margin: 20px 0; 
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#f5f5f5">
+    
+    <!-- 헤더 -->
+    <mj-section background-color="#1e293b" padding="20px">
+      <mj-column>
+        <mj-text align="center" color="#ffffff" font-size="24px" font-weight="bold">
+          📰 Daily Tech Digest
+        </mj-text>
+        <mj-text align="center" color="#94a3b8" font-size="14px">
+          {{current_date}} • AI가 엄선한 오늘의 핵심 뉴스
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- 인트로 -->
+    {{#if intro_md}}
+    <mj-section background-color="#ffffff" padding="30px 20px 20px">
+      <mj-column>
+        <mj-text font-size="16px" color="#4b5563">
+          {{intro_md}}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    {{/if}}
+
+    <!-- TL;DR 섹션 -->
+    {{#if tldr_on}}
+    <mj-section background-color="#ffffff" padding="0px 20px 20px">
+      <mj-column>
+        <mj-text css-class="tldr-box" font-size="16px">
+          <strong>🎯 TL;DR:</strong> {{tldr_summary}}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    {{/if}}
+
+    <!-- 뉴스 아이템들 -->
+    <mj-section background-color="#ffffff" padding="0px 20px 30px">
+      <mj-column>
+        {{#each news_items}}
+        <mj-text font-size="18px" font-weight="bold" color="#1e293b" padding-bottom="8px">
+          {{@index_plus_1}}. {{title}}
+        </mj-text>
+        
+        {{#if ../bullets_on}}
+        <mj-text font-size="14px" color="#6b7280" padding-bottom="8px">
+          {{source}} • {{published_date}}
+        </mj-text>
+        
+        <mj-text font-size="16px" color="#374151" padding-bottom="12px">
+          {{#each summary_bullets}}
+          <div class="bullet-item">• {{this}}</div>
+          {{/each}}
+        </mj-text>
+        {{else}}
+        <mj-text font-size="16px" color="#374151" padding-bottom="12px">
+          {{summary_text}}
+        </mj-text>
+        {{/if}}
+        
+        <mj-text padding-bottom="20px">
+          <a href="{{clean_link}}" class="link-clean" target="_blank">
+            📖 원문 읽기 →
+          </a>
+        </mj-text>
+        
+        {{#unless @last}}
+        <mj-divider border-color="#e5e7eb" border-width="1px" padding="10px 0" />
+        {{/unless}}
+        {{/each}}
+      </mj-column>
+    </mj-section>
+
+    <!-- 아웃트로 -->
+    {{#if outro_md}}
+    <mj-section background-color="#f8fafc" padding="30px 20px">
+      <mj-column>
+        <mj-text align="center" font-size="16px" color="#4b5563">
+          {{outro_md}}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    {{/if}}
+
+    <!-- 푸터 -->
+    <mj-section background-color="#1e293b" padding="30px 20px">
+      <mj-column>
+        <mj-text align="center" color="#94a3b8" font-size="14px">
+          이 이메일은 구독자에게만 발송됩니다.<br/>
+          수신을 원하지 않으시면 
+          <a href="{{UnsubscribeURL}}" style="color: #60a5fa;">여기서 구독해지</a>하세요.
+        </mj-text>
+        <mj-text align="center" color="#64748b" font-size="12px" padding-top="10px">
+          © 2024 Your Company. All rights reserved.<br/>
+          서울특별시 강남구 테헤란로 427
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>

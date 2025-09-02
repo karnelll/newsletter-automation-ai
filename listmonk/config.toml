@@ -1,0 +1,52 @@
+[app]
+address = "0.0.0.0:9000"
+admin_username = "admin"
+admin_password = "admin123!"
+
+# 데이터베이스 설정
+[db]
+host = "postgres"
+port = 5432
+user = "listmonk"
+password = "listmonk_password_2024"
+database = "listmonk"
+ssl_mode = "disable"
+max_open = 25
+max_idle = 25
+max_lifetime = "300s"
+
+# SMTP 설정 (AWS SES)
+[smtp]
+[smtp.default]
+enabled = true
+host = "email-smtp.ap-northeast-2.amazonaws.com"  # 서울 리전
+port = 587
+auth_protocol = "login"
+username = ""  # AWS SES SMTP 사용자명 (나중에 설정)
+password = ""  # AWS SES SMTP 비밀번호 (나중에 설정)
+hello_hostname = ""
+max_conns = 10
+max_msg_retries = 2
+idle_timeout = "15s"
+wait_timeout = "5s"
+tls_enabled = true
+tls_skip_verify = false
+email_headers = []
+
+# 업로드 설정
+[upload]
+provider = "filesystem"
+filesystem.upload_path = "uploads"
+filesystem.upload_uri = "/uploads"
+
+# 개인정보 보호
+[privacy]
+individual_tracking = false
+unsubscribe_header = true
+allow_blocklist = true
+allow_export = true
+allow_wipe = true
+
+# 보안 설정
+[security]
+enable_captcha = false
